@@ -88,10 +88,8 @@ INSTALLED_APPS = [
     'django_extensions',
     'useroperations',
     'news',
-    'crispy_forms',
     'searchCatalogue',
     'captcha',
-    'django_user_agents',
     'resourceManager',
     'appArticle',
     'secureddownloads',
@@ -106,7 +104,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'django_user_agents.middleware.UserAgentMiddleware',
+    'Geoportal.middleware.UserAgentMiddleware',
 ]
 
 ROOT_URLCONF = 'Geoportal.urls'
@@ -134,12 +132,15 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'Geoportal.wsgi.application'
 
+# Preserve Django 3.2+ primary-key defaults. Existing model migrations remain unchanged.
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
 # Database
 # https://docs.djangoproject.com/en/2.1/ref/settings/#databases
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'ENGINE': 'django.db.backends.postgresql',
         'OPTIONS': {
             'options': '-c search_path=django,mapbender,public'
         },
@@ -192,8 +193,6 @@ TIME_ZONE = 'UTC'
 
 # These internationalization setting has to be always True
 USE_I18N = True
-
-USE_L10N = True
 
 USE_TZ = True
 

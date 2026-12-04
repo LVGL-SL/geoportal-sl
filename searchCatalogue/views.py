@@ -15,7 +15,7 @@ from django.http import HttpRequest
 from django.shortcuts import render
 from django.template.loader import render_to_string
 from django.utils.translation import gettext as _
-from django_extensions import settings
+from django.conf import settings
 
 from Geoportal.decorator import check_browser
 from Geoportal.geoportalObjects import GeoportalJsonResponse, GeoportalContext
@@ -203,7 +203,7 @@ def get_data(request: HttpRequest):
         JsonResponse: If nothing was found, an empty JsonResponse will be returned to reduce the harm
         Redirects otherwise to working functions.
     """
-    if not request.is_ajax():
+    if request.headers.get("x-requested-with") != "XMLHttpRequest":
         return GeoportalJsonResponse().get_response()
 
     post_params = request.POST.dict()

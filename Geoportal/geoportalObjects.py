@@ -7,7 +7,7 @@ Created on: 11.03.19
 
 """
 from django.http.response import JsonResponse
-from django.utils.translation import ugettext_lazy as _, activate, LANGUAGE_SESSION_KEY
+from django.utils.translation import gettext_lazy as _, activate
 
 from Geoportal import settings
 from Geoportal.settings import DEFAULT_GUI, RSS_FILE, HOSTNAME, HTTP_OR_SSL, IFRAME_HEIGHT, IFRAME_WIDTH, MODERN_GUI, CLASSIC_GUI, \
@@ -90,7 +90,9 @@ class GeoportalContext:
         }
         if not MULTILINGUAL:
             activate(LANGUAGE_CODE)
-            request.session[LANGUAGE_SESSION_KEY] = LANGUAGE_CODE
+            # Django 4+ stores language preferences in a cookie rather than a
+            # session key. LocaleMiddleware determines the language per request;
+            request.LANGUAGE_CODE = LANGUAGE_CODE
 
     def add_context(self, context: dict):
         """ Adds a complete dict to the default configuration
