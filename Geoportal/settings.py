@@ -20,9 +20,8 @@ from django.utils.log import DEFAULT_LOGGING
 env = environ.Env()
 environ.Env.read_env()
 
-# BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_DIR = "/opt/geoportal/GeoPortal.sl"
-PROJECT_DIR = "/opt/geoportal/"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_DIR = os.path.dirname(BASE_DIR)
 SESSION_NAME = 'PHPSESSID'
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/2.1/howto/deployment/checklist/
@@ -203,7 +202,7 @@ LOCALE_PATHS = (os.path.join(BASE_DIR, 'locale'), )
 # https://docs.djangoproject.com/en/2.1/howto/static-files/
 
 STATIC_URL = '/static/'
-STATIC_ROOT = BASE_DIR + "/static/"
+STATIC_ROOT = os.path.join(BASE_DIR, "static/")
 
 # Mailing settings
 EMAIL_BACKEND = env(

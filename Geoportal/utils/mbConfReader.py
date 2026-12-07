@@ -7,10 +7,15 @@ Contact: andre.holl@vermkv.rlp.de
 Created on: 03.07.19
 """
 
-import re, configparser
+import configparser
+import functools
+import os
+import re
 
+
+@functools.cache
 def get_mapbender_config_value(base_dir, variable):
-    """ Returns the requested mapbender.conf value
+    """Returns the requested mapbender.conf value
 
     Args:
         base_dir: File path
@@ -22,16 +27,18 @@ def get_mapbender_config_value(base_dir, variable):
     assign_pattern = re.compile(r"""(^|;)\s*\$([a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*)\s*=\s*('|")(.*)\3\s*;""")
 
     php_vars = {}
-    for line in open(base_dir + "mapbender/conf/mapbender.conf", encoding="utf-8"):
-        for match in define_pattern.finditer(line):
-            php_vars[match.group(2)] = match.group(4)
-        for match in assign_pattern.finditer(line):
-            php_vars[match.group(2)] = match.group(4)
+    with open(os.path.join(base_dir, "mapbender/conf/mapbender.conf"), encoding="utf-8") as f:
+        for line in f:
+            for match in define_pattern.finditer(line):
+                php_vars[match.group(2)] = match.group(4)
+            for match in assign_pattern.finditer(line):
+                php_vars[match.group(2)] = match.group(4)
 
     return php_vars[variable]
 
+
 def get_php_config_value(path, section, variable):
-    """ Returns the requested php.ini value
+    """Returns the requested php.ini value
 
     Args:
         path: File path
