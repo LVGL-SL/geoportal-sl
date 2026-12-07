@@ -3,7 +3,7 @@ from django import forms
 from django.utils.translation import ugettext_lazy as _
 from captcha.fields import CaptchaField
 from django.utils.safestring import mark_safe
-from Geoportal.settings import USE_RECAPTCHA, DEFAULT_GUI, MODERN_GUI
+from Geoportal.settings import USE_RECAPTCHA, CLASSIC_GUI, MODERN_GUI
 
 class FeedbackForm(forms.Form):
     first_name = forms.CharField(max_length=200, label=_("First name"), required=False, widget=forms.TextInput(attrs={'title':_("Please enter your first name.")}))
@@ -43,7 +43,7 @@ class ChangeProfileForm(forms.Form):
     department = forms.CharField(max_length=100, label=_("Departement"), required=False, widget=forms.TextInput(attrs={'title':_("Please enter the departement you are working in.")}))
     phone = forms.CharField(max_length=100, label=_("Phone "), required=False,widget=forms.TextInput(attrs={'title': _("Please enter your phone number.")}))
     description = forms.CharField(max_length=1000, label=_("Description"), required=False, widget=forms.TextInput(attrs={'title':_("Please enter a description.")}))
-    preferred_gui = forms.CharField(max_length=100, label=mark_safe(_("Preferred viewer") + ' (<a href="/article/PreferredViewer/" target="_blank">' + str(_("Info")) + '</a>)'), required=False, widget=forms.Select(choices=[(DEFAULT_GUI,'Klassik'),(MODERN_GUI,'Modern')]))
+    preferred_gui = forms.CharField(max_length=100, label=mark_safe(_("Preferred viewer") + ' (<a href="/article/PreferredViewer/" target="_blank">' + str(_("Info")) + '</a>)'), required=False, widget=forms.Select(choices=[(CLASSIC_GUI,'Klassik'),(MODERN_GUI,'Modern')]))
     newsletter = forms.BooleanField(initial=True, label=_("I want to sign up for the newsletter"), required=False, widget=forms.CheckboxInput(attrs={'title':_("Sign up for the newsletter.")}))
     survey = forms.BooleanField(initial=True, label=_("I want to participate in surveys"), required=False, widget=forms.CheckboxInput(attrs={'title':_("Participate in surveys.")}))
     create_digest = forms.BooleanField(initial=False, label=_("Use HTTP Digest Authentication for secured Services"), required=False, widget=forms.CheckboxInput(attrs={'title':_("Use HTTP Digest Authentication for secured Services.")}))
